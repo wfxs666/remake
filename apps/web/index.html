@@ -11,7 +11,48 @@
         <title>人生重开模拟器</title>
     </head>
     <body>
+        <script>
+            // Polyfill Map.groupBy (ES2024, 需要 Chrome 117+) 以兼容旧版 Android WebView
+            if (typeof Map.groupBy !== 'function') {
+                Map.groupBy = function (items, keySelector) {
+                    var map = new Map()
+                    for (var _i = 0, _a = Array.from(items); _i < _a.length; _i++) {
+                        var item = _a[_i]
+                        var key = keySelector(item)
+                        if (!map.has(key)) map.set(key, [])
+                        map.get(key).push(item)
+                    }
+                    return map
+                }
+            }
+        </script>
         <div id="remake"></div>
+        <script>
+            // 启动诊断：若主脚本加载/执行失败，显示错误信息而不是黑屏
+            ;(function () {
+                var el = document.getElementById('remake')
+                function showError(msg) {
+                    if (el && !el.children.length) {
+                        el.innerHTML =
+                            '<div style="padding:32px;color:#e5484d;font:14px/1.6 sans-serif;word-break:break-all">' +
+                            '加载失败：' +
+                            String(msg).replace(/</g, '&lt;') +
+                            '</div>'
+                    }
+                }
+                window.addEventListener('error', function (e) {
+                    showError(e.message || '脚本加载错误')
+                })
+                window.addEventListener('unhandledrejection', function (e) {
+                    showError((e.reason && (e.reason.message || e.reason)) || '未处理的异常')
+                })
+                setTimeout(function () {
+                    if (el && !el.children.length) {
+                        showError('资源加载超时，请重启应用')
+                    }
+                }, 6000)
+            })()
+        </script>
         <script type="module" src="src/index.tsx"></script>
     </body>
 </html>

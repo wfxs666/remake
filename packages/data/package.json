@@ -18,5 +18,8 @@
             "types": "./dist/*.ts",
             "import": "./dist/*.ts"
         }
+    },
+    "devDependencies": {
+        "v-transform": "^3.2.2"
     }
 }

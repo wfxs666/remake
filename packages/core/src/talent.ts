@@ -8,7 +8,7 @@ import type { TriggerResult } from './game'
 
 const Grades: TalentGrade[] = [0, 1, 2, 3] as const
 const GradeMap = Map.groupBy(
-    talents.keys().filter(t => !talents.get(t)!.exclusive),
+    Array.from(talents.keys()).filter(t => !talents.get(t)!.exclusive),
     t => talents.get(t)!.grade,
 )
 
