@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="人生重开模拟器 - 这垃圾人生一秒也不想待了"/>
+        <meta name="keywords" content="人生重开模拟器 liferestart life restart remake 人生重来"/>
+        <meta name="color-scheme" content="light dark" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        <title>人生重开模拟器</title>
+      <script type="module" src="./assets/index-Dx5GOJ2q.js"></script>
+      <link rel="modulepreload" href="./assets/data-achievement-BG6OaHO5.js">
+      <link rel="modulepreload" href="./assets/data-age-Bxjhc_uz.js">
+      <link rel="modulepreload" href="./assets/data-character-DyBCJvhr.js">
+      <link rel="modulepreload" href="./assets/data-event-CK2LiNA8.js">
+      <link rel="modulepreload" href="./assets/data-specialthanks-BvLiyKJK.js">
+      <link rel="modulepreload" href="./assets/data-talent-DYCgNa1H.js">
+      <link rel="stylesheet" href="./assets/index-lOm81IdT.css">
+    </head>
+    <body>
+        <script>
+            // Polyfill Map.groupBy (ES2024, 需要 Chrome 117+) 以兼容旧版 Android WebView
+            if (typeof Map.groupBy !== 'function') {
+                Map.groupBy = function (items, keySelector) {
+                    var map = new Map()
+                    for (var _i = 0, _a = Array.from(items); _i < _a.length; _i++) {
+                        var item = _a[_i]
+                        var key = keySelector(item)
+                        if (!map.has(key)) map.set(key, [])
+                        map.get(key).push(item)
+                    }
+                    return map
+                }
+            }
+        </script>
+        <div id="remake"></div>
+        <script>
+            // 启动诊断：若主脚本加载/执行失败，显示错误信息而不是黑屏
+            ;(function () {
+                var el = document.getElementById('remake')
+                function showError(msg) {
+                    if (el && !el.children.length) {
+                        el.innerHTML =
+                            '<div style="padding:32px;color:#e5484d;font:14px/1.6 sans-serif;word-break:break-all">' +
+                            '加载失败：' +
+                            String(msg).replace(/</g, '&lt;') +
+                            '</div>'
+                    }
+                }
+                window.addEventListener('error', function (e) {
+                    showError(e.message || '脚本加载错误')
+                })
+                window.addEventListener('unhandledrejection', function (e) {
+                    showError((e.reason && (e.reason.message || e.reason)) || '未处理的异常')
+                })
+                setTimeout(function () {
+                    if (el && !el.children.length) {
+                        showError('资源加载超时，请重启应用')
+                    }
+                }, 6000)
+            })()
+        </script>
+    </body>
+</html>
