@@ -10,14 +10,14 @@ export function Replaced({ id, chains }: TalentProps) {
     return (
         <ul className="replaced">
             <li>
-                <Talent id={id} selected={true} />
+                <Talent id={id} selected />
             </li>
-            {chains?.map(id => {
+            {chains?.map((id) => {
                 const talent = talents.get(id)
                 if (!talent) return null
                 return (
                     <li key={id}>
-                        <Talent id={id} selected={false} />
+                        <Talent id={id} />
                     </li>
                 )
             })}

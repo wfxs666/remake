@@ -1,6 +1,6 @@
 import { useAchv, useGoHome } from '@remake/hooks'
 import { judge, judgeGrade, judgeGradeByValue } from '@/config'
-import { rates } from '@/display'
+import { rates } from '@remake/data/etc/display'
 import { achievements, type Achievement } from '@remake/data'
 import { toastMsg } from '@/toast'
 import './Achv.css'
@@ -14,9 +14,7 @@ export function AchievementItem({ id, colled }: AchievementProps) {
     return (
         <li className={`achievement grade-${grade} ${colled ? 'colled' : ''}`}>
             <span className="name">{hide && !colled ? '???' : name}</span>
-            <span className="description">
-                {hide && !colled ? '???' : description}
-            </span>
+            <span className="description">{hide && !colled ? '???' : description}</span>
         </li>
     )
 }
@@ -52,9 +50,7 @@ export function Achv() {
                     </div>
                     <div className={`grade-${gachv}`}>
                         <span className="title">已收集成就{stats.achv}个</span>
-                        <span className="value">
-                            {rates.achievement[jachv]}
-                        </span>
+                        <span className="value">{rates.achievement[jachv]}</span>
                     </div>
                     <div
                         className={`prg grade-${gevent}`}

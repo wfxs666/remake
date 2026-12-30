@@ -3,7 +3,7 @@ import { useLayoutEffect, useEffect } from 'react'
 import { useNext, useGotoSummary, type Log } from '@remake/hooks'
 import { useJudge } from '@/hooks/judge'
 import { achievements, events, talents } from '@remake/data'
-import { properties } from '@/display'
+import { properties } from '@remake/data/etc/display'
 import { AutoInterval } from '@/config'
 import { format } from '@remake/vitex'
 import { toastAchvs } from '@/toast/Achv'
@@ -22,7 +22,7 @@ function LogTalent({ id }: { id: number }) {
 
 function LogTalents({ items }: { items: number[] }) {
     if (items.length === 0) return null
-    const els = items.map(id => <LogTalent key={id} id={id} />)
+    const els = items.map((id) => <LogTalent key={id} id={id} />)
     return <ul className="log-inner log-talents">{els}</ul>
 }
 
@@ -42,18 +42,14 @@ function LogEvent({ id, post, index }: LogEventProps) {
     return (
         <>
             <li className={`grade-${grade}`}>{event}</li>
-            {post && postEvent && (
-                <li className={`grade-${grade}`}>{postEvent}</li>
-            )}
+            {post && postEvent && <li className={`grade-${grade}`}>{postEvent}</li>}
         </>
     )
 }
 
 function LogEvents({ items, index }: { items: number[]; index: number }) {
     const last = items.length - 1
-    const els = items.map((id, i) => (
-        <LogEvent key={id} id={id} post={i == last} index={index} />
-    ))
+    const els = items.map((id, i) => <LogEvent key={id} id={id} post={i == last} index={index} />)
     return <ul className="log-inner log-events">{els}</ul>
 }
 
@@ -70,7 +66,7 @@ function LogAchievement({ id }: { id: number }) {
 
 function LogAchievements({ items }: { items: number[] }) {
     if (items.length === 0) return null
-    const els = items.map(id => <LogAchievement key={id} id={id} />)
+    const els = items.map((id) => <LogAchievement key={id} id={id} />)
     return <ul className="log-inner log-achievements">{els}</ul>
 }
 
@@ -104,7 +100,7 @@ function Prop({ prop, value, grade }: PropProps) {
         const startValue = prevRef.current
         prevRef.current = value
         setTrend(value > prev ? 'up' : 'down')
-        setFlip(f => (f + 1) % 2)
+        setFlip((f) => (f + 1) % 2)
         let startTimestamp: number | null = null
         const duration = 400
         let end = false
@@ -150,11 +146,15 @@ export function Play() {
     const [auto, setAuto] = useState(false)
     const logRef = useRef<HTMLUListElement>(null)
     const autoRef = useRef(0)
+    const processRef = useRef(false)
     const gotoSummary = useGotoSummary()
     const handleNext = useCallback(() => {
         if (ended) return
+        if (processRef.current) return
+        processRef.current = true
         const achievements = next()
         toastAchvs(achievements)
+        processRef.current = false
     }, [ended, next])
     const handleGotoSummary = useCallback(() => {
         if (!ended) return
@@ -175,11 +175,7 @@ export function Play() {
     return (
         <div className="screen play">
             <Properties />
-            <ul
-                className="logs hide-scrollbar"
-                onClick={handleNext}
-                ref={logRef}
-            >
+            <ul className="logs hide-scrollbar" onClick={handleNext} ref={logRef}>
                 {logs.map((log, index) => (
                     <Log key={index} log={log} index={index} />
                 ))}

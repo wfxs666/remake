@@ -1,18 +1,18 @@
 {
     "name": "@remake/core",
     "type": "module",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "author": "Vick Scarlet <vick@syaro.io>",
     "main": "src/index.ts",
     "scripts": {
-        "lint": "bunx --bun eslint .",
+        "lint": "oxlint --type-aware .",
         "test": "bun test"
     },
     "dependencies": {
         "@remake/condition": "workspace:*",
         "@remake/data": "workspace:*",
         "@remake/vitex": "workspace:*",
-        "immer": "^11.1.15"
+        "immer": "^11.2.26"
     },
     "exports": {
         ".": {

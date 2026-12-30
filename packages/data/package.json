@@ -6,8 +6,14 @@
     "author": "Vick Scarlet <vick@syaro.io>",
     "scripts": {
         "build": "bunx --bun v-transform transform -t ts -w src -d dist \"**/[!~$]*.xlsx\" --map",
-        "lint": "bunx --bun eslint .",
+        "build:json": "bunx --bun v-transform transform -t json -w src -d dist \"**/[!~$]*.xlsx\" --map",
+        "build:compress": "bunx --bun v-transform transform -t ts -w src -d dist \"**/[!~$]*.xlsx\" --map && bun utils/compress.ts",
+        "lint": "oxlint --type-aware .",
         "test": "bun test"
+    },
+    "devDependencies": {
+        "@remake/condition": "workspace:*",
+        "v-transform": "^3.2.2"
     },
     "exports": {
         ".": {
@@ -17,9 +23,10 @@
         "./*": {
             "types": "./dist/*.ts",
             "import": "./dist/*.ts"
+        },
+        "./etc/*": {
+            "types": "./etc/*.ts",
+            "import": "./etc/*.ts"
         }
-    },
-    "devDependencies": {
-        "v-transform": "^3.2.2"
     }
 }

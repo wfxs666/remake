@@ -31,10 +31,7 @@ export interface StartResult {
     state: GameState
     achievements: Achievement['id'][]
 }
-export function start(
-    profile: ProfileState,
-    ...args: Parameters<typeof createState>
-): StartResult {
+export function start(profile: ProfileState, ...args: Parameters<typeof createState>): StartResult {
     const state = createState(...args)
     const ar = atr(Ao.Start, state, profile)
     return { state: ar.state, achievements: ar.triggers }
@@ -48,20 +45,21 @@ export interface NextResult {
     end: boolean
 }
 
-export function next(
-    state: GameState,
-    profile: ProfileState,
-    rng?: RNG,
-): NextResult {
-    let s = produce(state, draft => {
+export function next(state: GameState, profile: ProfileState, rng?: RNG): NextResult {
+    let s = produce(state, (draft) => {
         draft.props = propsEffect(state.props, { age: 1 })
     })
     const age = s.props.current.age
     const tr = ttr(s, profile, rng)
-    const events = ages
-        .get(age)!
-        .event.filter(([e]) => ec(e, tr.state, profile))
-    const event = pickWeight(events, rng)!
+    const events = ages.get(age)!.event
+    let event: Event['id'] | null = null
+    for (const level of events) {
+        const filtered = level.filter(([e]) => ec(e, tr.state, profile))
+        if (filtered.length < 1) continue
+        event = pickWeight(filtered, rng)
+        break
+    }
+    if (event === null) throw new Error('No event could be picked for age ' + age)
     const er = etr(event, tr.state, profile)
     const ar = atr(Ao.Trajectory, er.state, profile)
     const end = ar.state.life < 1
@@ -80,10 +78,7 @@ export interface SummaryResult {
     summary: number
     achievements: Achievement['id'][]
 }
-export function summary(
-    state: GameState,
-    profile: ProfileState,
-): SummaryResult {
+export function summary(state: GameState, profile: ProfileState): SummaryResult {
     const ar = atr(Ao.Summary, state, profile)
     const s = stateSummary(ar.state)
     return { state: ar.state, summary: s, achievements: ar.triggers }
@@ -94,11 +89,7 @@ export interface EndResult {
     achievements: Achievement['id'][]
 }
 
-export function end(
-    state: GameState,
-    profile: ProfileState,
-    locked?: Talent['id'][],
-) {
+export function end(state: GameState, profile: ProfileState, locked?: Talent['id'][]) {
     const ar = atr(Ao.End, state, profile)
     const p = nextProfile(profile, ar.state, locked)
     return { profile: p, achievements: ar.triggers }

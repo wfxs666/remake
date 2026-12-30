@@ -60,20 +60,17 @@ export const transformers = {
         if (!val) return
         for (const key in val) {
             val[key] = Number(val[key])
-            if (isNaN(val[key]))
-                throw new Error(`Invalid property value: ${key}=${val[key]}`)
+            if (isNaN(val[key])) throw new Error(`Invalid property value: ${key}=${val[key]}`)
         }
         return val
     },
     branch: (val?: any[]) => {
         if (!val) return
-        for (const key in val) {
-            const [condition, eventId] = val[key]!.split(':')
+        return val.map((item) => {
+            const [condition, eventId] = item!.split(':')
             const event = Number(eventId)
-            if (isNaN(event))
-                throw new Error(`Invalid event ID in branch: ${eventId}`)
-            val[key] = { condition, event }
-        }
-        return val
+            if (isNaN(event)) throw new Error(`Invalid event ID in branch: ${eventId}`)
+            return { condition, event }
+        })
     },
 }

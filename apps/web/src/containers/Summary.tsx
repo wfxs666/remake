@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { usePicked, useEnd, useProfile, useIsClassic } from '@remake/hooks'
 import { useEndJudge } from '@/hooks/judge'
-import { properties, judgeDisplay } from '@/display'
+import { properties, judgeDisplay } from '@remake/data/etc/display'
 import { toastAchvs, toastMsg } from '@/toast'
 import Talent from '@/components/Talent'
 import './Summary.css'
@@ -43,7 +43,7 @@ function TalentList({ picked, picker }: TalentListProps) {
 
     return (
         <ul className="talent-list">
-            {Array.from(talents, id => (
+            {Array.from(talents, (id) => (
                 <li key={id} onClick={() => picker(id)}>
                     <Talent id={id} selected={picked.has(id)} />
                 </li>
@@ -68,9 +68,7 @@ export default function Summary() {
             <Judges />
             <div className="section">
                 <div className="title">
-                    {isClassic
-                        ? '你可以锁定一个天赋，下辈子还能抽到'
-                        : '名人天赋不可锁定'}
+                    {isClassic ? '你可以锁定一个天赋，下辈子还能抽到' : '名人天赋不可锁定'}
                 </div>
                 <TalentList picked={locked} picker={handlePicker} />
             </div>
