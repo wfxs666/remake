@@ -1,0 +1,11 @@
+# Build intermediates
+build/
+
+# Signing material is never committed
+keystore/
+*.jks
+*.keystore
+keystore.properties
+
+# v4 signature sidecar is not needed for installation
+*.idsig
