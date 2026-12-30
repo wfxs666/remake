@@ -3,7 +3,8 @@
 # Usage:  powershell -ExecutionPolicy Bypass -File build.ps1
 param(
     [string]$WebDist = "",
-    [string]$VersionName = "3.0.1",
+    [string]$VersionName = "3.0.2",
+    [int]$VersionCode = 30002,
     [string]$JdkHome = "",
     [string]$AndroidSdk = ""
 )
@@ -96,7 +97,7 @@ Run $aapt2 @("link", "-o", (Join-Path $build "base-unaligned.apk"),
     "--manifest", (Join-Path $root "AndroidManifest.xml"),
     "-R", (Join-Path $build "res.zip"),
     "--auto-add-overlay",
-    "--version-code", "30001", "--version-name", $VersionName)
+    "--version-code", "$VersionCode", "--version-name", $VersionName)
 
 Run $javac @("--release", "8", "-encoding", "UTF-8", "-nowarn",
     "-classpath", $androidJar, "-d", (Join-Path $build "classes"),
